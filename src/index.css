@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Futuristic Lab Access Gate Design System */
+
+@layer base {
+  :root {
+    /* Core Lab Theme Colors */
+    --background: 210 30% 4%;
+    --foreground: 180 100% 95%;
+    
+    /* Cards and Surfaces */
+    --card: 210 30% 6%;
+    --card-foreground: 180 100% 95%;
+    
+    /* Lab Access Primary (Cyan Glow) */
+    --primary: 180 100% 50%;
+    --primary-foreground: 210 30% 4%;
+    --primary-glow: 180 100% 60%;
+    
+    /* Security Systems */
+    --secondary: 210 30% 12%;
+    --secondary-foreground: 180 100% 90%;
+    
+    /* Interface Elements */
+    --muted: 210 30% 10%;
+    --muted-foreground: 180 50% 70%;
+    
+    /* Access Granted */
+    --accent: 180 100% 45%;
+    --accent-foreground: 210 30% 4%;
+    
+    /* Security Alert */
+    --destructive: 0 90% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Borders and Inputs */
+    --border: 180 50% 25%;
+    --input: 210 30% 8%;
+    --ring: 180 100% 50%;
+    
+    /* Lab Specific */
+    --lab-circuit: 180 70% 30%;
+    --lab-glow: 180 100% 50%;
+    --lab-warning: 45 100% 55%;
+    --lab-success: 120 70% 50%;
+    
+    /* Gradients */
+    --gradient-radial: radial-gradient(circle at center, hsl(var(--primary) / 0.3) 0%, transparent 70%);
+    --gradient-circuit: linear-gradient(90deg, transparent 0%, hsl(var(--lab-circuit)) 50%, transparent 100%);
+    --gradient-glow: linear-gradient(45deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    
+    /* Shadows and Effects */
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.5);
+    --shadow-circuit: 0 0 20px hsl(var(--lab-circuit) / 0.3);
+    --shadow-inner: inset 0 0 20px hsl(var(--primary) / 0.1);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: box-shadow 0.3s ease-in-out;
+    
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: 
+      radial-gradient(circle at 20% 80%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsl(var(--lab-circuit) / 0.05) 0%, transparent 50%);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Lab Access Gate Components */
+  .lab-panel {
+    @apply bg-card/50 backdrop-blur-sm border border-border/50 rounded-lg;
+    box-shadow: var(--shadow-circuit);
+  }
+  
+  .lab-glow {
+    @apply transition-all duration-300;
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .lab-circuit-line {
+    background: var(--gradient-circuit);
+    animation: circuit-flow 3s linear infinite;
+  }
+  
+  .lab-unlock-circle {
+    @apply relative overflow-hidden rounded-full;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.1) 0%, transparent 70%);
+    border: 2px solid hsl(var(--primary) / 0.3);
+    box-shadow: 
+      0 0 40px hsl(var(--primary) / 0.3),
+      inset 0 0 40px hsl(var(--primary) / 0.1);
+  }
+  
+  .lab-door {
+    @apply absolute inset-0 bg-gradient-to-r from-card via-card/90 to-card;
+    border-right: 2px solid hsl(var(--primary) / 0.5);
+    transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .lab-door.open-left {
+    transform: translateX(-100%);
+  }
+  
+  .lab-door.open-right {
+    transform: translateX(100%);
+  }
+  
+  .lab-fingerprint {
+    @apply animate-pulse;
+    filter: drop-shadow(0 0 10px hsl(var(--primary)));
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.8);
+  }
+  
+  .border-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+}
+
+/* Custom Animations */
+@keyframes circuit-flow {
+  0% { opacity: 0.3; transform: translateX(-100%); }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; transform: translateX(100%); }
+}
+
+@keyframes lab-unlock {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(180deg) scale(1.1); opacity: 0.7; }
+  100% { transform: rotate(360deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.lab-unlock-animation {
+  animation: lab-unlock 2s ease-in-out forwards;
+}
+
+.timer-warning {
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+/* Striped background for disabled tech cards */
+.striped-background {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    hsl(var(--primary) / 0.1) 8px,
+    hsl(var(--primary) / 0.1) 16px
+  );
+}

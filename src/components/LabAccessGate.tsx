@@ -1,11 +1,10 @@
-// src/components/LabAccessGate.tsx
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LabStats } from "./LabStats";
 import { LabDashboard } from "./LabDashboard";
 import { Fingerprint, Timer, Lock } from "lucide-react";
-
+import BatteryIndicator from "./ui/BatteryIndicator"; // Import the new component
 
 const CORRECT_PASSWORD = "lab123";
 const TOTAL_TIME_MINUTES = 10;
@@ -17,7 +16,7 @@ export const LabAccessGate = () => {
   const [remainingTime, setRemainingTime] = useState(TOTAL_TIME_MINUTES * 60); // in seconds
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [doorsOpen, setDoorsOpen] = useState(false);
-  const [fadeOutDialpad, setFadeOutDialpad] = useState(false); // New state for fade-out animation
+  const [fadeOutDialpad, setFadeOutDialpad] = useState(false);
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -48,12 +47,10 @@ export const LabAccessGate = () => {
       setError("");
       setIsUnlocking(true);
       
-      // Start unlock animation sequence
       setTimeout(() => {
         setDoorsOpen(true);
       }, 1000);
 
-      // Trigger the fade-out animation for the dialpad
       setFadeOutDialpad(true);
       
       setTimeout(() => {
@@ -70,7 +67,7 @@ export const LabAccessGate = () => {
     setIsAuthenticated(false);
     setDoorsOpen(false);
     setPassword("");
-    setFadeOutDialpad(false); // Reset fade-out state on exit
+    setFadeOutDialpad(false);
   };
 
   const formatTime = (seconds: number) => {
@@ -78,6 +75,9 @@ export const LabAccessGate = () => {
     const secs = seconds % 60;
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
+
+  const totalTimeInSeconds = TOTAL_TIME_MINUTES * 60;
+  const batteryPercentage = Math.round((remainingTime / totalTimeInSeconds) * 100);
 
   if (isAuthenticated) {
     return <LabDashboard remainingTime={remainingTime} onExit={handleExit} />;
@@ -159,6 +159,8 @@ export const LabAccessGate = () => {
       {/* Right Sidebar - Time Display */}
       <div className="w-80 p-6 lab-panel m-4 flex flex-col justify-center">
         <div className="text-center space-y-4">
+          <BatteryIndicator percentage={batteryPercentage} /> {/* Add the battery indicator here */}
+          
           <div className="flex items-center justify-center space-x-2 text-primary">
             <Timer className="w-8 h-8" />
             <span className="text-sm font-medium">TIME REMAINING</span>
